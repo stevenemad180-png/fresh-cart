@@ -7,6 +7,7 @@ import { Toaster } from "@/components/ui/sonner"
 import SessionProviderwell from "./_Components/sessionprovider/SessionProviderwell"
 import Providercart from "@/_provider/Providercart"
 import { GETCART, GETWISHLIST } from "@/api/serves/route"
+import Footer from "./_Components/Footer/Footer"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -42,8 +43,11 @@ export default async function RootLayout({
           <SessionProviderwell>
             <Top_nav />
             <Mynav />
+
             <Toaster richColors position="top-center" />
+            
             {children}
+            <Footer/>
           </SessionProviderwell>
         </Providercart>
       </body>
