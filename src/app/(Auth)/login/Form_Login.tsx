@@ -5,18 +5,22 @@ import { Input } from "@/components/ui/input";
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Mail, Lock, Loader2, ShieldCheck, Truck, Sparkles } from "lucide-react";
+import {
+  Mail,
+  Lock,
+  Loader2,
+  ShieldCheck,
+  Truck,
+  Sparkles,
+} from "lucide-react";
 import Link from "next/link";
 import { Loginschema } from "./Loginschema";
 import { LoginFormData } from "./type_login";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { ServerResponse } from "http";
-import { usecart } from "@/_provider/Providercart";
 
 export default function Form_login() {
-  const {numberofcart, setnumberofcart, numberofWhishlist, setnumberofWhishlist}=usecart()
   const router = useRouter();
   const [isLoading, setIsLoading] = useState(false);
 
@@ -31,31 +35,40 @@ export default function Form_login() {
   async function mysubmit(data: LoginFormData) {
     if (isLoading) return;
 
-
-
     try {
       setIsLoading(true);
 
-      await signIn("credentials", {
+      const res = await signIn("credentials", {
         ...data,
-        redirect: true,
-        callbackUrl: "/"
+        redirect: false,
+        callbackUrl: "/",
       });
+
+      // ❌ error
+      if (res?.error) {
+        toast.error("Incorrect email or password ❌");
+        return;
+      }
+
+      toast.success("Welcome back 👋");
+
+   
+
+setTimeout(() => {
+  window.location.href = "/"
+}, 800)
 
     } catch (error) {
       console.error(error);
-      toast.error("Something went wrong");
+      toast.error("Something went wrong ❌");
     } finally {
       setIsLoading(false);
     }
-
-  }      
-
-      
+  }
 
   return (
     <section className="relative min-h-screen overflow-hidden bg-gradient-to-br from-emerald-50 via-white to-green-100 px-4 py-12">
-      {/* background effects */}
+      {/* BG */}
       <div className="absolute left-0 top-0 -z-10 h-72 w-72 rounded-full bg-emerald-200/30 blur-3xl" />
       <div className="absolute bottom-0 right-0 -z-10 h-80 w-80 rounded-full bg-lime-200/30 blur-3xl" />
 
@@ -74,7 +87,7 @@ export default function Form_login() {
             </h1>
 
             <p className="mt-6 text-lg text-slate-600">
-              Continue your shopping journey with fast, secure, and easy access.
+              Continue your shopping journey with fast, secure access.
             </p>
 
             <div className="mt-10 space-y-6">
@@ -128,7 +141,7 @@ export default function Form_login() {
                 Sign In
               </h2>
               <p className="mt-2 text-sm text-slate-500">
-                Enter your credentials to continue
+                Enter your credentials
               </p>
             </div>
 
@@ -143,12 +156,7 @@ export default function Form_login() {
                     <FieldLabel>Email</FieldLabel>
                     <div className="relative">
                       <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"/>
-                      <Input
-                        {...field}
-                        type="email"
-                        placeholder="Enter your email"
-                        className="pl-11 h-12 rounded-xl"
-                      />
+                      <Input {...field} type="email" className="pl-11 h-12 rounded-xl"/>
                     </div>
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -164,12 +172,7 @@ export default function Form_login() {
                     <FieldLabel>Password</FieldLabel>
                     <div className="relative">
                       <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400"/>
-                      <Input
-                        {...field}
-                        type="password"
-                        placeholder="Enter password"
-                        className="pl-11 h-12 rounded-xl"
-                      />
+                      <Input {...field} type="password" className="pl-11 h-12 rounded-xl"/>
                     </div>
                     {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
                   </Field>
@@ -194,7 +197,6 @@ export default function Form_login() {
 
             </form>
 
-            {/* Links */}
             <p className="mt-6 text-center text-sm text-slate-500">
               Don’t have an account?{" "}
               <Link href="/register" className="font-semibold text-emerald-600 hover:text-emerald-700">

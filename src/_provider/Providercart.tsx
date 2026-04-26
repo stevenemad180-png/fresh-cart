@@ -1,6 +1,6 @@
 'use client'
 
-import React, { createContext, ReactNode, useContext, useState } from 'react'
+import React, { createContext, ReactNode, useContext, useEffect, useState } from 'react'
 import { CartResponse, WishlistResponse } from '@/api/Types'
 
 interface ProvidercartProps {
@@ -19,13 +19,16 @@ interface ContextCartType {
 export const ContextCart = createContext<ContextCartType | undefined>(undefined)
 
 export default function Providercart({ children, res, wishlist }: ProvidercartProps) {
-  const [numberofcart, setnumberofcart] = useState<number>(
-    () => res?.numOfCartItems ?? 0
-  )
+  const [numberofcart, setnumberofcart] = useState<number>(res?.numOfCartItems ?? 0)
+  const [numberofWhishlist, setnumberofWhishlist] = useState<number>(wishlist?.count ?? 0)
 
-  const [numberofWhishlist, setnumberofWhishlist] = useState<number>(
-    () => wishlist?.count ?? 0
-  )
+  useEffect(() => {
+    setnumberofcart(res?.numOfCartItems ?? 0)
+  }, [res])
+
+  useEffect(() => {
+    setnumberofWhishlist(wishlist?.count ?? 0)
+  }, [wishlist])
 
   return (
     <ContextCart.Provider
