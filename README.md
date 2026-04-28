@@ -5,7 +5,7 @@ Modern E-Commerce Web App built with **Next.js 15**, **Tailwind CSS**, and **Nex
 ---
 
 ## 🚀 Live Demo
-👉 https://fresh-shop-inky.vercel.app
+👉 https://fresh-cart-mocha-eight.vercel.app/
 
 ---
 
