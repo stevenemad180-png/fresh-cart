@@ -8,6 +8,7 @@ import SessionProviderwell from "./_Components/sessionprovider/SessionProviderwe
 import Providercart from "@/_provider/Providercart"
 import { GETCART, GETWISHLIST } from "@/api/serves/route"
 import Footer from "./_Components/Footer/Footer"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -50,6 +51,7 @@ export default async function RootLayout({
             <Footer/>
           </SessionProviderwell>
         </Providercart>
+        <SpeedInsights />
       </body>
     </html>
   )
